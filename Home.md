@@ -53,21 +53,26 @@ This report details the process of setting up self-hosted GitHub Actions runners
   - Verified that the runners appeared in the repository's "Actions" settings under "Self-hosted runners."
   - Confirmed that the runners were in a ready state, waiting for jobs.
 
+![HNG-1](https://github.com/user-attachments/assets/036910d3-5a0c-462c-a0fe-490dd4839325)
+
 #### **Testing and Validation**
 
-##### 7. **Create and Run Workflows using runner scale sets**
-- **Objective:** Create and run a workflow in the GitHub repository to use the configured runner scale sets.
+##### 7. **Created and Ran Workflows using runner scale sets**
+- **Objective:** Created and ran a workflow in the GitHub repository to use the configured runner scale sets.
 - **Steps:**
   - Created a workflow file in your repository with the runs-on value matching the installation name(github-actions) :
-    name: Actions Runner Controller
-on:
-  workflow_dispatch:
+    ```bash
+    name: Actions Runner Controller Demo
+    on:
+      workflow_dispatch:
 
-jobs:
-  Explore-GitHub-Actions:
-    runs-on: arc-runner-set
-    steps:
-      - run: echo "🎉 This job uses runner scale set runners!"
+    jobs:
+      Explore-GitHub-Actions:
+        runs-on: arc-runner-set
+        steps:
+           - run: echo "🎉 This job uses runner scale set runners!"
+    ```
+
   - Pushed changes to the repository to trigger the workflow.
   - Verified successful workflow execution using the self-hosted runners.
 
