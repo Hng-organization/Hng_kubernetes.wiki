@@ -38,7 +38,7 @@ This report details the process of setting up self-hosted GitHub Actions runners
     ```bash
      helm install github-actions \
          --namespace runner \
-         --set githubConfigUrl= \
+         --set githubConfigUrl=https://github.com/Hng-organization/Hng_kubernetes \
          --set githubConfigSecret.github_token=GITHUB_PAT \
           oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set
 
@@ -55,22 +55,19 @@ This report details the process of setting up self-hosted GitHub Actions runners
 
 #### **Testing and Validation**
 
-##### 7. **Create and Run Workflows**
-- **Objective:** Validate that the self-hosted runners can process GitHub Actions workflows.
+##### 7. **Create and Run Workflows using runner scale sets**
+- **Objective:** Create and run a workflow in the GitHub repository to use the configured runner scale sets.
 - **Steps:**
-  - Created a simple workflow in the repository to run on the self-hosted runners:
-    ```yaml
-    name: Test Workflow
-    on: [push]
-    jobs:
-      build:
-        runs-on: self-hosted
-        steps:
-          - name: Checkout code
-            uses: actions/checkout@v2
-          - name: Run a script
-            run: echo "Running on self-hosted runner!"
-    ```
+  - Created a workflow file in your repository with the runs-on value matching the installation name(github-actions) :
+    name: Actions Runner Controller
+on:
+  workflow_dispatch:
+
+jobs:
+  Explore-GitHub-Actions:
+    runs-on: arc-runner-set
+    steps:
+      - run: echo "🎉 This job uses runner scale set runners!"
   - Pushed changes to the repository to trigger the workflow.
   - Verified successful workflow execution using the self-hosted runners.
 
