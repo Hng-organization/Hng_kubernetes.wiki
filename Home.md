@@ -46,6 +46,7 @@ This report details the process of setting up self-hosted GitHub Actions runners
     ```bash
        helm list -A
     ```
+![HNG-2](https://github.com/user-attachments/assets/0ea46fca-55b6-460e-870d-eda0befb358d)
 
 ##### 6. **Verify Runner Registration**
 - **Objective:** Ensure the runners are correctly registered with the GitHub repository.
