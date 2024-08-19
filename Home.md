@@ -24,49 +24,28 @@ This report details the process of setting up self-hosted GitHub Actions runners
 ##### 3. **Install GitHub Actions Runner Controller**
 - **Objective:** Install the GitHub Actions Runner Controller on the EKS cluster.
 - **Steps:**
-  - Created a dedicated namespace for the runner controller:
-    ```bash
-    kubectl create namespace actions-runner-system
-    ```
-  - Added the Helm repository for the Actions Runner Controller:
-    ```bash
-    helm repo add actions-runner-controller https://actions-runner-controller.github.io/actions-runner-controller
-    helm repo update
-    ```
-  - Installed the controller:
-    ```bash
-    helm install actions-runner-controller actions-runner-controller/actions-runner-controller \
-      --namespace actions-runner-system
-    ```
+ - Install the Helm chart for ARC:
+   ```bash
+     helm install arc \
+       --namespace runner \
+       oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller
+   ```
 
-##### 4. **Service Account and Permissions**
-- **Objective:** Set up a service account and configure permissions.
+##### 4. **Configure GitHub Actions Runners**
+- **Objective:** Set up a runner scale set that can automatically scale based on the number of workflows running.
 - **Steps:**
-  - Created an IAM role with necessary permissions for accessing EKS and managing resources.
-  - Linked the IAM role to a Kubernetes service account in the `actions-runner-system` namespace.
-
-##### 5. **Configure GitHub Actions Runners**
-- **Objective:** Deploy GitHub Actions runners and configure them for the repository.
-- **Steps:**
-  - Created a runner deployment manifest:
-    ```yaml
-    apiVersion: actions.summerwind.dev/v1alpha1
-    kind: RunnerDeployment
-    metadata:
-      name: my-runner-deployment
-      namespace: actions-runner-system
-    spec:
-      replicas: 3
-      template:
-        spec:
-          repository: [Your Organization Name]/[Your Repository Name]
-          env: []
-    ```
-  - Applied the manifest:
+  - Install the runner scale set using Helm:
     ```bash
-    kubectl apply -f runner-deployment.yaml
+     helm install github-actions \
+         --namespace runner \
+         --set githubConfigUrl= \
+         --set githubConfigSecret.github_token=GITHUB_PAT \
+          oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set
+
+  - Verify the installation:
+    ```bash
+       helm list -A
     ```
-  - Retrieved the registration token from GitHub and configured it in the runner deployment.
 
 ##### 6. **Verify Runner Registration**
 - **Objective:** Ensure the runners are correctly registered with the GitHub repository.
