@@ -107,7 +107,7 @@ The self-hosted GitHub Actions runners were successfully set up and configured o
 
 #### **Deliverables**
 
-- **Kubernetes Manifests:** Attached YAML files for the Runner Controller and Runner Deployment.
+- **Kubernetes Manifests:** Attached YAML file for the Runner Controller and Runner Deployment.
 - **Documentation:** This report serves as detailed documentation of the setup process.
 - **Workflow Examples:** Example GitHub Actions workflows used in testing.
 - **Verification:** Screenshots and logs from successful workflow runs are included.
