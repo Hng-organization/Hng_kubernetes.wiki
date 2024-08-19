@@ -47,7 +47,7 @@ This report details the process of setting up self-hosted GitHub Actions runners
        helm list -A
     ```
 
-##### 6. **Verify Runner Registration**
+##### 5. **Verify Runner Registration**
 - **Objective:** Ensure the runners are correctly registered with the GitHub repository.
 - **Steps:**
   - Verified that the runners appeared in the repository's "Actions" settings under "Self-hosted runners."
@@ -57,7 +57,7 @@ This report details the process of setting up self-hosted GitHub Actions runners
 
 #### **Testing and Validation**
 
-##### 7. **Created and Ran Workflows using runner scale sets**
+##### 6. **Created and Ran Workflows using runner scale sets**
 - **Objective:** Created and ran a workflow in the GitHub repository to use the configured runner scale sets.
 - **Steps:**
   - Created a workflow file in your repository with the runs-on value matching the installation name(github-actions) :
@@ -78,13 +78,13 @@ This report details the process of setting up self-hosted GitHub Actions runners
   - Pushed changes to the repository to trigger the workflow.
   - Verified successful workflow execution using the self-hosted runners.
 
-##### 8. **Monitor and Debug**
+##### 7. **Monitor and Debug**
 - **Objective:** Monitor the performance and debug any issues with the runners.
 - **Steps:**
   - Used `kubectl logs` to monitor runner pods.
   - Checked for any errors or issues in the logs and resolved them promptly.
 
-##### 9. **Scalability Testing**
+##### 8. **Scalability Testing**
 - **Objective:** Ensure that the runners scale based on the number of workflows.
 - **Steps:**
   - Simulated multiple workflow triggers to test auto-scaling.
