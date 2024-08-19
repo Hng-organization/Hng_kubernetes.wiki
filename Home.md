@@ -46,7 +46,6 @@ This report details the process of setting up self-hosted GitHub Actions runners
     ```bash
        helm list -A
     ```
-![HNG-2](https://github.com/user-attachments/assets/0ea46fca-55b6-460e-870d-eda0befb358d)
 
 ##### 6. **Verify Runner Registration**
 - **Objective:** Ensure the runners are correctly registered with the GitHub repository.
@@ -54,7 +53,7 @@ This report details the process of setting up self-hosted GitHub Actions runners
   - Verified that the runners appeared in the repository's "Actions" settings under "Self-hosted runners."
   - Confirmed that the runners were in a ready state, waiting for jobs.
 
-![HNG-1](https://github.com/user-attachments/assets/036910d3-5a0c-462c-a0fe-490dd4839325)
+![HNG-2](https://github.com/user-attachments/assets/0ea46fca-55b6-460e-870d-eda0befb358d)
 
 #### **Testing and Validation**
 
@@ -73,6 +72,8 @@ This report details the process of setting up self-hosted GitHub Actions runners
         steps:
            - run: echo "🎉 This job uses runner scale set runners!"
     ```
+
+![HNG-1](https://github.com/user-attachments/assets/036910d3-5a0c-462c-a0fe-490dd4839325)
 
   - Pushed changes to the repository to trigger the workflow.
   - Verified successful workflow execution using the self-hosted runners.
